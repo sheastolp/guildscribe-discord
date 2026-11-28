@@ -15,7 +15,15 @@ export const env = (name: string) => {
   return value;
 };
 
-export async function sendChatMessage(text: string, broadcasterId: string, _names: string[] = [], _opts?: { log?: boolean; keepNames?: boolean; whisper?: boolean }) {
+// opts.ai / opts.aiGuard: on Twitch, sendChatMessage has the AI reword each
+// reply first unless ai is false. Discord posts every line word for word, so
+// both are accepted (the shared game code passes them) and ignored.
+export async function sendChatMessage(
+  text: string,
+  broadcasterId: string,
+  _names: string[] = [],
+  _opts?: { log?: boolean; keepNames?: boolean; whisper?: boolean; ai?: boolean; aiGuard?: { keep?: string[]; avoid?: string[] } },
+) {
   return await deliver(broadcasterId, { text });
 }
 
@@ -31,7 +39,7 @@ export async function noteWhisperSent(broadcasterId: string) {
 export async function sendChatMessages(
   text: string,
   broadcasterId: string,
-  opts?: { maxParts?: number; names?: string[]; summary?: string; detail?: string },
+  opts?: { maxParts?: number; names?: string[]; summary?: string; detail?: string; ai?: boolean },
 ): Promise<boolean> {
   return await deliver(broadcasterId, { text, detail: opts?.detail });
 }
