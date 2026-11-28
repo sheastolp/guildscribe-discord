@@ -1,7 +1,8 @@
 {
-  "twitchCommit": "19e2764",
+  "twitchCommit": "d9c8fe1",
   "files": [
     "abilities_cmd.ts",
+    "ai_reply.ts",
     "askme.ts",
     "autohunt.ts",
     "autohunt_cron.ts",
@@ -59,6 +60,7 @@
     "narration.ts",
     "openai.ts",
     "oracle.ts",
+    "oracle_choices.ts",
     "orrery.ts",
     "party_names.ts",
     "peddler_guard.ts",
