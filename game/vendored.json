@@ -1,5 +1,5 @@
 {
-  "twitchCommit": "5ba91e6",
+  "twitchCommit": "0825816",
   "files": [
     "abilities_cmd.ts",
     "ai_reply.ts",
@@ -35,6 +35,7 @@
     "db_maps.ts",
     "db_merchant.ts",
     "db_schema.ts",
+    "db_transfer.ts",
     "dice.ts",
     "division2.ts",
     "division2data.ts",
