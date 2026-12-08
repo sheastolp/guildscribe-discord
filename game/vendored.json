@@ -1,5 +1,5 @@
 {
-  "twitchCommit": "0825816",
+  "twitchCommit": "69cf003",
   "files": [
     "abilities_cmd.ts",
     "ai_reply.ts",
@@ -87,6 +87,7 @@
     "wow_factionwar.ts",
     "wow_forever.ts",
     "wow_loot.ts",
-    "wow_monsters.ts"
+    "wow_monsters.ts",
+    "wow_trophies.ts"
   ]
 }
