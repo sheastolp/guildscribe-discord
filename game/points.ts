@@ -183,7 +183,7 @@ async function handleToggle(action: string, display: string, broadcasterId: stri
     const enabled = await isPointsEnabled(broadcasterId);
     await sendChatMessage(
       `@${display} Gold & giveaways are ${
-        enabled ? `open — chat while the stream is live to earn coin, then try !gold, !gold top, !giveaway, or !haggle` : "closed in this channel"
+        enabled ? `open — coin finds those who join the stream; try !gold, !gold top, !giveaway, or !haggle` : "closed in this channel"
       }. Toggle with !gold on or !gold off (mod only).`,
       broadcasterId,
     );
@@ -197,7 +197,7 @@ async function handleToggle(action: string, display: string, broadcasterId: stri
   await setPointsEnabled(broadcasterId, enabled);
   await sendChatMessage(
     enabled
-      ? `@${display} The guild treasury is open! Adventurers now earn copper by chatting while live — check yours with !gold, see the richest with !gold top.`
+      ? `@${display} The guild treasury is open! Coin now finds adventurers who join the stream — check yours with !gold, see the richest with !gold top.`
       : `@${display} The treasury doors are barred. No more coin will be earned, gold commands are paused, and !haggle is back to just banter (balances are kept).`,
     broadcasterId,
   );
@@ -209,7 +209,7 @@ async function showLeaderboard(args: string, display: string, broadcasterId: str
   const limit = n ? Math.min(MAX_LEADERBOARD, Math.max(1, Number(n[1]))) : DEFAULT_LEADERBOARD;
   const top = await getTopBalances(broadcasterId, limit);
   if (!top.length) {
-    await sendChatMessage(`@${display} The treasury is empty — chat while the stream is live to earn copper!`, broadcasterId);
+    await sendChatMessage(`@${display} The treasury is empty — join the stream and coin will find its way to you!`, broadcasterId);
     return true;
   }
   const medals = ["🥇", "🥈", "🥉"];
@@ -255,7 +255,7 @@ async function showDailyGold(rawTarget: string, chatter: string, display: string
   }
 
   if (!changes.length) {
-    await sendChatMessage(`⚖️ No coin has changed hands today (${dayLabel}) — chat while the stream is live to earn copper!`, broadcasterId);
+    await sendChatMessage(`⚖️ No coin has changed hands today (${dayLabel}) — join the stream and coin will find its way to you!`, broadcasterId);
     return true;
   }
 
@@ -411,7 +411,7 @@ async function showBalance(username: string, label: string, broadcasterId: strin
   if (!row) {
     await sendChatMessage(
       self
-        ? `@${name} your purse is empty — chat while the stream is live to earn copper!`
+        ? `@${name} your purse is empty — join the stream and coin will find its way to you!`
         : `${name} hasn't earned any coin here yet.`,
       broadcasterId,
     );
@@ -427,6 +427,9 @@ async function showBalance(username: string, label: string, broadcasterId: strin
 }
 
 // ── Giveaways ──
+
+/** How coin is earned, for paid giveaways: the ways, never the rate or how long it takes. */
+const GIVEAWAY_EARN_HINT = "earn coin by chatting while the stream is live and slaying monsters";
 
 async function handleGiveaway(
   args: string,
@@ -499,7 +502,7 @@ async function giveawayStatus(display: string, broadcasterId: string): Promise<b
   }
   const totals = await getGiveawayTotals(broadcasterId);
   const how = giveaway.cost > 0
-    ? `${coin(giveaway.cost)} per ticket, up to ${giveaway.maxTickets} each — !giveaway enter [tickets]`
+    ? `${coin(giveaway.cost)} per ticket, up to ${giveaway.maxTickets} each — !giveaway enter [tickets] (${GIVEAWAY_EARN_HINT})`
     : `free to enter — !giveaway enter`;
   await sendChatMessage(
     `🎁 Giveaway: ${giveaway.prize} | ${how} | ${fmt(totals.entrants)} entrant${totals.entrants === 1 ? "" : "s"}, ${fmt(totals.tickets)} ticket${totals.tickets === 1 ? "" : "s"}`,
@@ -554,7 +557,7 @@ async function giveawayStart(rest: string, chatter: string, display: string, bro
   await sendChatMessage(
     `🎁 GIVEAWAY: ${prize}! ${
       cost > 0
-        ? `Tickets cost ${coin(cost)} each (max ${tickets} per person) — type !giveaway enter [tickets]`
+        ? `Tickets cost ${coin(cost)} each (max ${tickets} per person) — type !giveaway enter [tickets]. Short on coin? ${GIVEAWAY_EARN_HINT[0].toUpperCase()}${GIVEAWAY_EARN_HINT.slice(1)}.`
         : `Free to enter — type !giveaway enter`
     }`,
     broadcasterId,
@@ -595,7 +598,7 @@ async function giveawayEnter(rest: string, chatter: string, display: string, bro
     const total = giveaway.cost * buying;
     if (!(await trySpend(broadcasterId, chatter, total))) {
       await sendChatMessage(
-        `@${display} ${buying} ticket${buying === 1 ? "" : "s"} cost${buying === 1 ? "s" : ""} ${coin(total)} — check your purse with !gold.`,
+        `@${display} ${buying} ticket${buying === 1 ? "" : "s"} cost${buying === 1 ? "s" : ""} ${coin(total)} — check your purse with !gold, and ${GIVEAWAY_EARN_HINT}.`,
         broadcasterId,
       );
       return true;
