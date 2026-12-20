@@ -77,6 +77,12 @@ export const OPTIONS: OptionDef[] = [
     def: env("HUNT_LOOT_MULTIPLIER", 1, 0, 100), min: 0, max: 100, suggest: ["0", "0.5", "1", "2", "3"] },
   { key: "autohunt.max", bundle: "fighting", label: "Heroes out on !autohunt at once", kind: "number", int: true,
     def: env("AUTOHUNT_MAX_ACTIVE", 10, 1, 50), min: 1, max: 50, suggest: ["5", "10", "20"] },
+  { key: "adventure.chapter", bundle: "fighting", label: "!adventure: time per chapter", help: "How long each of an adventure's 5 chapters takes; viewers can pick or change their approach (!adventure 1 / 2) until it resolves. Mods: !adventure set chapter 2m.", kind: "duration", unit: "m",
+    def: Math.round(env("ADVENTURE_CHAPTER_MINUTES", 3, 1, 30) * 60), min: 60, max: 1800, suggest: ["1m", "2m", "3m", "5m"] },
+  { key: "adventure.rest", bundle: "fighting", label: "!adventure: rest before the next one", help: "How long a hero rests after an adventure ends before starting another. Mods: !adventure set rest 5m.", kind: "duration", unit: "m",
+    def: Math.round(env("ADVENTURE_COOLDOWN_MINUTES", 10, 0, 120) * 60), min: 0, max: 7200, suggest: ["off", "5m", "10m", "30m"] },
+  { key: "adventure.max", bundle: "fighting", label: "!adventure: adventures running at once", help: "A party counts as one. Mods: !adventure set max 10.", kind: "number", int: true,
+    def: env("ADVENTURE_MAX_ACTIVE", 10, 1, 50), min: 1, max: 50, suggest: ["5", "10", "20"] },
   { key: "autohunt.reports", bundle: "fighting", label: "Autohunt progress reports", help: "whisper = one whisper to each hunter when their trip ends, with a link to the full report (never posted in chat); chat = in-chat summary as bouts are settled.", kind: "word",
     def: "whisper", choices: ["whisper", "chat"], suggest: ["whisper", "chat"] },
   // Raid boss
@@ -115,6 +121,8 @@ export const OPTIONS: OptionDef[] = [
   // Swear jar
   { key: "jar.cost", bundle: "jar", label: "Fine per swear (copper)", kind: "number", int: true,
     def: env("SWEAR_COST_COPPER", 2, 1, 1_000_000), min: 1, max: 1000, suggest: ["1", "2", "5", "10"] },
+  { key: "jar.fine", bundle: "jar", label: "Fine for !fine (copper)", help: "What a plain !fine takes from the streamer's gold into the jar (100 cp = 1 gp). 0 = the same as one swear. Mods can also fine any amount once with !fine <amount>, and set this in chat with !fine set <amount>.", kind: "number", int: true,
+    def: 0, min: 0, max: 100_000, suggest: ["0", "10", "50", "100"] },
   // Shot counter (shots.ts) — dashboard only, no chat command changes it.
   { key: "shots.word", bundle: "shots", label: "What's being counted", help: "One word, singular. The commands follow it (drink → !drink adds one, !drinks shows the count), and chat and the overlay say e.g. \"3 drinks\".", kind: "word",
     def: "shot", validate: (w) => shotWordProblem(w), suggest: ["shot", "drink", "sip", "beer", "chug"] },

@@ -1,7 +1,11 @@
 {
-  "twitchCommit": "ed6e933",
+  "twitchCommit": "4ef95d3",
   "files": [
     "abilities_cmd.ts",
+    "adventure.ts",
+    "adventure_data.ts",
+    "adventure_db.ts",
+    "adventure_items.ts",
     "ai_reply.ts",
     "askme.ts",
     "autohunt.ts",
@@ -45,6 +49,7 @@
     "funstuff.ts",
     "gamble.ts",
     "gear.ts",
+    "gear_boost.ts",
     "gear_page.ts",
     "gold_page.ts",
     "haggle.ts",

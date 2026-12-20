@@ -29,7 +29,8 @@ import type { Ability, Character } from "./types.ts";
 import { sqlite } from "./sqlite.ts";
 import { getCharacter, saveCharacter } from "./db.ts";
 import { applyGear, effectText, type GearEffect } from "./gear.ts";
-import { modifier } from "./utils.ts";
+import { healthFirst, mentionAfterHealth, modifier, statHealth } from "./utils.ts";
+import { withBaseScores } from "./gear_boost.ts";
 import { sendChatMessage, sendChatMessages } from "./twitch.ts";
 import { type Quality, QUALITY_ICON, type WowDrop } from "./wow_loot.ts";
 
@@ -225,6 +226,10 @@ export function heldOn(c: Pick<Character, "items"> | null | undefined): Held[] {
 /** Takes a held trophy off the sheet (mutates `c`), taking back exactly the
  * bonus its line records. Caller saves. */
 export function removeHeld(c: Character, h: Held) {
+  withBaseScores(c, () => removeHeldFromBase(c, h));
+}
+
+function removeHeldFromBase(c: Character, h: Held) {
   const oldConMod = modifier(c.scores.CON);
   for (const a of ABILITIES) {
     const n = h.applied.scores?.[a] ?? 0;
@@ -358,7 +363,7 @@ export async function handleWowTrophyCommand(
     if (!off.length) return say(`nothing to put away there. Holding: ${held.map((h) => `[${h.item}]`).join(", ")}.`).then(() => true);
     for (const h of off) removeHeld(c, h);
     await saveCharacter(c, broadcasterId);
-    await say(`you put away ${off.map((h) => `[${h.item}]`).join(" and ")}. HP ${c.hpCurrent}/${c.hpMax}.`);
+    await sendChatMessage(mentionAfterHealth(healthFirst(statHealth(c), `you put away ${off.map((h) => `[${h.item}]`).join(" and ")}.`), display), broadcasterId);
     return true;
   }
 
