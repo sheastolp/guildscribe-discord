@@ -1,5 +1,5 @@
 {
-  "twitchCommit": "1271ae7",
+  "twitchCommit": "3448f18",
   "files": [
     "abilities_cmd.ts",
     "adventure.ts",
@@ -83,6 +83,7 @@
     "start.ts",
     "toa_monsters.ts",
     "types.ts",
+    "unspoken.ts",
     "utils.ts",
     "websearch.ts",
     "wildshape.ts",
